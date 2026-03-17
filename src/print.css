@@ -1,0 +1,124 @@
+/* Print Styles for PDF Export */
+@media print {
+
+    /* Reset background and text colors for better contrast */
+    body {
+        background-color: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Hide elements that don't make sense on paper */
+    .mobile-menu-btn,
+    .whatsapp-float,
+    .nav-btn {
+        display: none !important;
+    }
+
+    /* Prevent Fixed Navbar from repeating on every page */
+    .navbar {
+        position: absolute !important;
+        background-color: var(--color-bg) !important;
+        box-shadow: none !important;
+        padding: 20px 0 !important;
+    }
+
+    .navbar .nav-logo {
+        color: var(--color-accent) !important;
+    }
+
+    .navbar .nav-links a {
+        color: var(--color-text) !important;
+    }
+
+    /* Optimize Hero section for print */
+    .hero {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 100px 0 50px !important;
+        background-attachment: scroll !important;
+        /* Remove fixed parallax */
+        page-break-after: avoid;
+    }
+
+    /* Force hover states to their visible/active positions */
+    .service-card {
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: var(--shadow-sm) !important;
+        border: 1px solid #eee !important;
+    }
+
+    .service-card::before {
+        transform: scaleX(1) !important;
+    }
+
+    .service-icon {
+        background-color: var(--color-primary-light) !important;
+        color: var(--color-primary) !important;
+        transform: none !important;
+    }
+
+    .testimonial-card {
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1px solid #eee !important;
+    }
+
+    /* Prevent page breaks inside cards */
+    .service-card,
+    .testimonial-card,
+    .about-image {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Ensure text is black and legible */
+    .hero-title,
+    .hero-subtitle,
+    .section-title,
+    .section-subtitle,
+    p,
+    h1,
+    h2,
+    h3,
+    h4 {
+        color: #000 !important;
+    }
+
+    .hero-title span,
+    .nav-logo span {
+        color: var(--color-primary) !important;
+    }
+
+    /* Hide unnecessary UI buttons */
+    .btn,
+    .service-link {
+        display: none !important;
+    }
+
+    .footer-bottom {
+        background-color: var(--color-accent) !important;
+        color: #fff;
+    }
+
+    .container>p {
+        color: #fff !important;
+        font-size: 1.2rem !important;
+    }
+
+    .footer-logo {
+        color: #fff !important;
+    }
+
+    .footer-logo span {
+        color: var(--color-primary) !important;
+    }
+
+    h4.footer-heading {
+        color: #fff !important;
+    }
+
+    p.footer-description {
+        color: #fff !important;
+    }
+}
